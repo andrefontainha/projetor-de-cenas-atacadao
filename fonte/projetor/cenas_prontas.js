@@ -3,16 +3,6 @@
 // Each one clears the characters, switches to "Só personagens", sets the camera (a grid preset or a 3D scenario
 // with its own camera) and places the characters around the look point: [tipo, pose, lateral m, depth m, angle].
 const COMPOS_ICO = { familia: '👨‍👩‍👧‍👦', heroi: '🦸', heroi2: '💪', retrato: '🖼️', selfie: '🤳', drone: '🚁', topo: '⬇️', rente: '🐜', estudio: '💡', comemora: '🎉', manequins: '🐟', sala: '🏫', corredor: '🚶', quarto: '🛏️', campo: '⚽', loja: '🏬' };
-// Parede amarela de guia (referências das fachadas): só aparece no visualizador, para dar a dimensão e o respiro das bordas.
-// Some ao exportar o PNG e ao sair das cenas de fachada.
-const guiaAmarela = new THREE.Mesh(new THREE.PlaneGeometry(600, 300), new THREE.MeshBasicMaterial({ color: 0xfff200, toneMapped: false, fog: false }));
-guiaAmarela.name = 'guia_amarela'; guiaAmarela.visible = false; guiaAmarela.renderOrder = -10;
-function guiaAmarelaPor(on, tam) {
-  guiaAmarela.visible = false; if (!on) return;
-  const s = lojaVar[tam]?.parent; if (!s) return;
-  s.add(guiaAmarela); guiaAmarela.position.set(0, 60, FACH_Z - (FACH[tam]?.D || 14) - 3); guiaAmarela.rotation.set(0, 0, 0); guiaAmarela.visible = true;
-}
-{ const _g = grabPNG; grabPNG = function () { const v = guiaAmarela.visible; guiaAmarela.visible = false; try { return _g.apply(this, arguments); } finally { guiaAmarela.visible = v; } }; }
 const COMPOS_CURTO = { familia: 'Família', heroi: 'Herói gigante', heroi2: 'Dupla herói', retrato: 'Retrato', selfie: 'Selfie', drone: 'Drone', topo: 'Visto de cima', rente: 'Do chão', estudio: 'Estúdio', comemora: 'Festa', manequins: 'Manequins', sala: 'Sala de aula', corredor: 'Corredor', quarto: 'Quarto', campo: 'Futebol', loja: 'Loja Atacadão' };
 const COMPOS = {
   familia:   { nome: 'Família · 3/4 clássico', grid: 'dois', pers: [['homem', 'cintura', -0.95, 0.1, '34'], ['mulher', 'acenando', 0, 0.35, 'frente'], ['c8', 'apontando', 0.85, 0, '34e'], ['c4', 'pulando', 1.5, -0.2, 'frente']] },
@@ -53,15 +43,13 @@ const COMPOS = {
   function aplicarCompo(k) {
     const C = COMPOS[k];
     if (grid.camLock) { nt.textContent = 'Solte o cadeado da câmera para usar uma cena pronta.'; return; }
-    guiaAmarelaPor(false);
     for (const p of [...state.pers]) persDel(p.k);
     if (state.modelo !== 'pers') setModelo('pers');
     if (C.fach) {                                                        // fachada com câmera e proporção da referência
       setLojaTam(C.fach); if (!state.comLoja) setComLoja(true);
       const pb = [...propBtns].find(b => b.dataset.prop === C.prop); if (pb && !pb.disabled) pb.click();
-      guiaAmarelaPor(true, C.fach);
       setTimeout(() => { fachAngulo(C); }, 150);
-      nt.textContent = C.nome + '. O fundo amarelo e a parte branca de baixo ficam para o Photoshop.'; return;
+      nt.textContent = C.nome + '. A parte branca de baixo fica para o Photoshop.'; return;
     }
     if (C.loja) { setLojaTam(C.loja); if (!state.comLoja) setComLoja(true); }      // the store first (it frames itself), the grid right after
     else if (state.comLoja) setComLoja(false);
@@ -92,10 +80,3 @@ const COMPOS = {
     nt.textContent = C.pers.length ? C.nome + ' · ' + C.pers.length + (C.pers.length > 1 ? ' personagens' : ' personagem') + '. Ajuste cada um no menu dele.' : C.nome + '. Coloque pessoas ou objetos na frente da loja.';
   }
 }
-// depuração: aplica uma câmera de fachada, renderiza e devolve os pixels reduzidos (para casar com a referência)
-window.__fachShot = function (c, w, h) {
-  fachAngulo(c); renderer.render(scene, camera);
-  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-  const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(renderer.domElement, 0, 0, w, h);
-  return x.getImageData(0, 0, w, h).data;
-};

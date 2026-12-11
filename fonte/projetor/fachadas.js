@@ -141,12 +141,3 @@ function fachAngulo(ov) {
   camera.position.copy(p); controls.target.copy(t); camera.lookAt(t); controls.update();
   fachNaRef = true;
 }
-// depuração: caixas (no quadro local da fachada, o mesmo das câmeras) de cada peça do logo
-window.__fachTx = (k, sx, sy) => fachTxSet[k] && fachTxSet[k](sx, sy);
-window.__fachDbg = function (k) {
-  const g = lojaVar[k]; if (!g) return null; const s = g.parent; s.updateWorldMatrix(true, true); const out = [];
-  g.traverse(o => { if (!o.isMesh || !o.material || /Branco|Laranja_Telha/.test(o.material.name || '') && false) return;
-    const b = new THREE.Box3().setFromObject(o), a = s.worldToLocal(b.min.clone()), c = s.worldToLocal(b.max.clone());
-    if (c.x - a.x > 0.05 && c.x - a.x < 40 && a.y > 3) out.push([o.name, o.material.name, [a.x, a.y, a.z - FACH_Z].map(v => +v.toFixed(2)), [c.x, c.y, c.z - FACH_Z].map(v => +v.toFixed(2))]); });
-  return out;
-};

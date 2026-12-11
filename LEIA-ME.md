@@ -62,3 +62,6 @@ Faixa branca desce até o vidro (verga fina de 0,12 m), campo branco com bordas 
 ## Fachada Filmes: texto esticado (11/12/2026 18h25)
 - A referência do André tem o texto ATACADÃO mais longo que o logo do app (a imagem foi gerada, não há 3D). Decisão do André: deformar. O texto é esticado 1,444× na largura e 1,097× na altura (fachadas.js, `txs`), com base branca mais grossa atrás das letras.
 - Câmera da cena "Fachada Filmes 16:9" refeita por otimização (lente 25,8 mm). Sobreposição: testes/fachada_filmes_sobre_referencia.png.
+
+## Atualização 11/12/2026 (noite)
+- A parede amarela de guia das cenas de fachada foi **removida** (o encaixe das câmeras já estava feito). Os ganchos de depuração `__fachShot`, `__fachTx` e `__fachDbg` também saíram. As cenas "Fachada Filmes (16:9)" e "Fachada vertical (9:16)" continuam, com o mesmo enquadramento.
