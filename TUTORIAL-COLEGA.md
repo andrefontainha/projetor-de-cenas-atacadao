@@ -45,6 +45,12 @@ Depois de qualquer mudança no código, o arquivo final precisa ser remontado:
 
 Ele gera um novo `Projetor_de_Cenas_Atacadao.html` e avisa "sintaxe ok" no fim. Abra esse arquivo por duplo clique para conferir. Peça ao Claude para conferir o console do navegador e exportar um PNG de teste.
 
+## Salvar uma versão (sempre que terminar uma alteração)
+```bash
+./salvar_versao.sh "Seu nome" "o que mudou"
+```
+Cria a pasta `versoes/projetor-de-cenas-atacadao_DD_MM_AA_Alterado_SeuNome/` com o arquivo montado e um resumo. Assim cada pessoa e cada dia ficam separados, e ninguém perde a versão de outro. O Claude faz isso sozinho se você pedir "salve a versão".
+
 ## Regras que valem sempre
 - **Edite os módulos em `fonte/projetor/*.js`**, nunca o HTML final à mão. Ele é refeito a cada `./montar.sh`.
 - O app **precisa continuar funcionando offline**: sem CDN, sem Google Fonts, sem arquivos externos. O `montar.sh` se recusa a gravar o arquivo se sobrar algo que dependa de internet.

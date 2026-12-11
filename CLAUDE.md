@@ -9,3 +9,9 @@
 - Cenas prontas ficam em `COMPOS` (`fonte/projetor/cenas_prontas.js`). A Fachada Filmes e a vertical foram encaixadas por otimização de câmera contra imagens de referência; o texto do logo da Filmes é esticado de propósito (1,444 × 1,097).
 - Testes: `cd testes && node cdp.mjs <html> <pasta-de-saida-existente> <teste.js>` (Chrome headless).
 - Antes de entregar, abra o HTML por `file://` e confira que não há erros no console.
+
+## Versões (obrigatório a cada alteração entregue)
+- Depois de `./montar.sh` e de conferir que o app abre sem erros, rode `./salvar_versao.sh "Nome de quem alterou" "o que mudou"`.
+- Ele cria `versoes/projetor-de-cenas-atacadao_DD_MM_AA_Alterado_Nome/` com o HTML montado e um `NOTAS.md`. Nunca apague nem sobrescreva versões antigas.
+- Pergunte o nome da pessoa na primeira alteração da sessão e reutilize nas seguintes.
+- O histórico completo do código continua no Git (`git log`); `versoes/` é o atalho fácil para abrir cada build.
